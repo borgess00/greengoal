@@ -62,7 +62,10 @@ async function savePayment(p: AsaasPayment, sub: { id: string; user_id: string; 
       },
       { onConflict: 'provider_ref' },
     )
-  if (error) throw new Error(`Falha ao registrar cobrança: ${error.message}`)
+  if (error) {
+    console.error('[billing] registrar cobrança:', error.message)
+    throw new Error('Não foi possível registrar a cobrança. Tente de novo em instantes.')
+  }
 }
 
 /**
@@ -100,7 +103,7 @@ export async function startAsaasCheckout(user: { id: string; email?: string | nu
       value: plan.price_cents / 100,
       nextDueDate: firstDueDate ?? spToday(),
       cycle: cycleForPlan(plan.id as string),
-      description: `GreenGoal — plano ${plan.name}`,
+      description: `Assinatura GreenGoal ${plan.name}`,
       externalReference: sub.id as string,
     })
     await db.from('subscriptions').update({ provider_ref: created.id }).eq('id', sub.id)
@@ -161,7 +164,7 @@ export async function resumeAsaas(user: { id: string; email?: string | null }) {
     value: (plan!.price_cents as number) / 100,
     nextDueDate: spParts(sub.current_period_end as string).date,
     cycle: cycleForPlan(sub.plan_id as string),
-    description: `GreenGoal — plano ${plan!.name}`,
+    description: `Assinatura GreenGoal ${plan!.name}`,
     externalReference: sub.id as string,
   })
   await db.from('subscriptions').update({ provider_ref: created.id, cancel_at_period_end: false, canceled_at: null }).eq('id', sub.id)
@@ -204,7 +207,10 @@ export async function handleAsaasEvent(event: string, payment: AsaasPayment | un
       _invoice_url: payment.invoiceUrl ?? null,
       _due_date: payment.dueDate ?? null,
     })
-    if (error) throw new Error(`Falha ao confirmar pagamento: ${error.message}`)
+    if (error) {
+      console.error('[billing] confirmar pagamento:', error.message)
+      throw new Error('Não foi possível confirmar o pagamento agora.')
+    }
     if (result === 'extended') {
       // Troca de plano: encerra as outras assinaturas ativas do usuário.
       const { data: others } = await db.from('subscriptions').select('id, provider, provider_ref').eq('user_id', s.user_id).eq('status', 'active').neq('id', s.id)

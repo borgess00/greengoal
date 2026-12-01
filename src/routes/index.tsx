@@ -26,12 +26,11 @@ const plansQuery = queryOptions({ queryKey: ['plans'], queryFn: () => getPlans()
 export const Route = createFileRoute('/')({
   head: () =>
     seo({
-      title: 'GreenGoal — Cada jogo, em números.',
-      description: 'Estatísticas, forma recente, mercados testados por vários ângulos e análises de futebol em português. Informação para decidir melhor, sem promessa de resultado. 18+.',
+      title: 'GreenGoal: estatísticas e análises de futebol',
+      description: 'Estatísticas de futebol em português: forma recente, médias de 5 e 10 jogos, mercados por ângulo e bilhetes do dia. Comece grátis. 18+.',
       path: '/',
     }),
-  loader: ({ context }) =>
-    Promise.all([context.queryClient.prefetchQuery(homeFixturesQuery), context.queryClient.prefetchQuery(featuredQuery), context.queryClient.prefetchQuery(plansQuery)]),
+  loader: ({ context }) => Promise.all([context.queryClient.prefetchQuery(homeFixturesQuery), context.queryClient.prefetchQuery(featuredQuery), context.queryClient.prefetchQuery(plansQuery)]),
   component: HomePage,
 })
 
@@ -69,7 +68,7 @@ function HomePage() {
               em números.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/75">
-              Forma recente, médias dos últimos 5 e 10 jogos e cada mercado testado por vários ângulos — para você saber com que frequência algo aconteceu antes de decidir.
+              Forma recente, médias dos últimos 5 e 10 jogos e cada mercado testado por vários ângulos, para você saber com que frequência algo aconteceu antes de decidir.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="bg-brand-light text-ink shadow-[0_0_30px_rgb(74_222_128/0.35)] hover:bg-brand-light/90">
@@ -89,17 +88,20 @@ function HomePage() {
           </div>
           <figure className="relative mx-auto w-full max-w-[540px] lg:order-first">
             <div className="absolute inset-[12%] rounded-full bg-brand-light/30 blur-3xl" aria-hidden />
-            <img
-              src="/celulares-app.webp"
-              srcSet="/celulares-app-640.webp 533w, /celulares-app.webp 1066w"
-              sizes="(min-width: 1024px) 540px, 90vw"
-              width={1066}
-              height={1195}
-              alt="Telas do GreenGoal no celular: jogos do dia, forma recente, estatísticas da partida, gráfico de gols e leitura da partida"
-              className="relative w-full drop-shadow-[0_30px_60px_rgb(0_0_0/0.55)]"
-              fetchPriority="high"
-            />
-            <figcaption className="relative mt-1 text-center text-[11px] text-white/40">Imagem ilustrativa — os números do site vêm dos jogos reais.</figcaption>
+            <picture>
+              <source type="image/avif" srcSet="/celulares-app-640.avif 533w, /celulares-app.avif 1066w" sizes="(min-width: 1024px) 540px, 90vw" />
+              <img
+                src="/celulares-app.webp"
+                srcSet="/celulares-app-640.webp 533w, /celulares-app.webp 1066w"
+                sizes="(min-width: 1024px) 540px, 90vw"
+                width={1066}
+                height={1195}
+                alt="Telas do GreenGoal no celular: jogos do dia, forma recente, estatísticas da partida, gráfico de gols e leitura da partida"
+                className="relative w-full drop-shadow-[0_30px_60px_rgb(0_0_0/0.55)]"
+                fetchPriority="high"
+              />
+            </picture>
+            <figcaption className="relative mt-1 text-center text-[11px] text-white/40">Imagem ilustrativa. Os números do site vêm dos jogos reais.</figcaption>
           </figure>
         </div>
       </section>
@@ -130,7 +132,12 @@ function HomePage() {
             ))}
           </div>
         ) : (
-          <EmptyState icon={CalendarDays} title="Nenhuma partida publicada ainda" description="Os jogos de hoje aparecem aqui assim que a grade do dia for carregada." className="border-white/15 bg-white/5 py-10 text-white" />
+          <EmptyState
+            icon={CalendarDays}
+            title="Nenhuma partida publicada ainda"
+            description="Os jogos de hoje aparecem aqui assim que a grade do dia for carregada."
+            className="border-white/15 bg-white/5 py-10 text-white"
+          />
         )}
       </section>
 
@@ -138,18 +145,20 @@ function HomePage() {
       <section className="container-page relative pb-24">
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-sm font-semibold text-brand-light">A gente faz a pesquisa por você</p>
             <h2 className="mt-2 font-display text-3xl font-bold sm:text-5xl">Cada mercado, testado por vários ângulos</h2>
             <p className="mt-4 text-white/65 sm:text-lg">
-              Olhamos cada time nos últimos 10 e 5 jogos, no mesmo mando, na mesma competição e no confronto direto. Você vê em quantos jogos o mercado aconteceu e percebe se é um padrão ou só uma fase.
+              Olhamos cada time nos últimos 10 e 5 jogos, no mesmo mando, na mesma competição e no confronto direto. Você vê em quantos jogos o mercado aconteceu e percebe se é um padrão ou só uma
+              fase.
             </p>
             <ul className="mt-6 space-y-3">
-              {['Em quantos jogos o mercado aconteceu', 'Casa, fora, competição e confronto direto lado a lado', 'Os mais consistentes aparecem primeiro', 'Frequência do passado — não é previsão'].map((n) => (
-                <li key={n} className="flex items-center gap-3 text-white/80">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-light/15 text-xs font-bold text-brand-light">✓</span>
-                  {n}
-                </li>
-              ))}
+              {['Em quantos jogos o mercado aconteceu', 'Casa, fora, competição e confronto direto lado a lado', 'Os mais consistentes aparecem primeiro', 'Frequência do passado, não previsão'].map(
+                (n) => (
+                  <li key={n} className="flex items-center gap-3 text-white/80">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-light/15 text-xs font-bold text-brand-light">✓</span>
+                    {n}
+                  </li>
+                ),
+              )}
             </ul>
           </div>
           <AnglesShowcase featured={featured.data ?? null} />
@@ -166,39 +175,58 @@ function HomePage() {
       <section className="container-page pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-          <h2 className="font-display text-3xl font-bold sm:text-5xl">O que você recebe?</h2>
-          <p className="mt-3 max-w-xl text-white/65 sm:text-lg">Os números por trás de cada jogo, os recortes que mudam a leitura e tudo organizado no celular.</p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-            {[
-              { icon: BarChart3, title: 'Estatísticas que fazem a diferença', text: 'Últimos 5 e 10 jogos de cada time: gols, finalizações, escanteios, cartões e posse, com gráficos, radar comparativo e leitura da partida.' },
-              { icon: Layers, title: 'Mercados por ângulo', text: 'Mais de 1,5 gols, ambos marcam, escanteios, cartões… cada mercado com a frequência geral, em casa ou fora, na competição e no confronto direto.' },
-              { icon: Sparkles, title: 'Análises e bilhetes prontos', text: 'Análises escritas a partir dos dados reais da partida e bilhetes do dia em quatro faixas: odd baixa, média, alta e altíssima, com odds quando a fonte informa.' },
-              { icon: Star, title: 'Meus bilhetes e favoritos', text: 'Monte seus bilhetes no site e acompanhe sozinho se bateram, com taxa de acerto e resultado em unidades. Siga seus times e busque qualquer jogo.' },
-            ].map((f) => (
-              <li key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <span className="mb-3 grid size-11 place-items-center rounded-xl border border-brand-light/30 bg-brand-light/10 text-brand-light">
-                  <f.icon className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-semibold">{f.title}</h3>
-                  <p className="mt-1 text-white/65">{f.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+            <h2 className="font-display text-3xl font-bold sm:text-5xl">O que você recebe?</h2>
+            <p className="mt-3 max-w-xl text-white/65 sm:text-lg">Os números por trás de cada jogo, os recortes que mudam a leitura e tudo organizado no celular.</p>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {[
+                {
+                  icon: BarChart3,
+                  title: 'Estatísticas que fazem a diferença',
+                  text: 'Últimos 5 e 10 jogos de cada time: gols, finalizações, escanteios, cartões e posse, com gráficos, radar comparativo e leitura da partida.',
+                },
+                {
+                  icon: Layers,
+                  title: 'Mercados por ângulo',
+                  text: 'Mais de 1,5 gols, ambos marcam, escanteios, cartões… cada mercado com a frequência geral, em casa ou fora, na competição e no confronto direto.',
+                },
+                {
+                  icon: Sparkles,
+                  title: 'Análises e bilhetes prontos',
+                  text: 'Análises escritas a partir dos dados reais da partida e bilhetes do dia em quatro faixas: odd baixa, média, alta e altíssima, com odds quando a fonte informa.',
+                },
+                {
+                  icon: Star,
+                  title: 'Meus bilhetes e favoritos',
+                  text: 'Monte seus bilhetes no site e acompanhe sozinho se bateram, com taxa de acerto e resultado em unidades. Siga seus times e busque qualquer jogo.',
+                },
+              ].map((f) => (
+                <li key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <span className="mb-3 grid size-11 place-items-center rounded-xl border border-brand-light/30 bg-brand-light/10 text-brand-light">
+                    <f.icon className="size-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold">{f.title}</h3>
+                    <p className="mt-1 text-white/65">{f.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
           <figure className="relative">
             <div className="absolute inset-[15%] rounded-full bg-brand-light/20 blur-3xl" aria-hidden />
-            <img
-              src="/painel-app.webp"
-              srcSet="/painel-app-410.webp 410w, /painel-app.webp 820w"
-              sizes="(min-width: 1024px) 560px, 92vw"
-              width={820}
-              height={560}
-              loading="lazy"
-              alt="Painel do GreenGoal com jogos do dia, gráfico de estatísticas da partida e cartões de análise"
-              className="relative w-full"
-            />
+            <picture>
+              <source type="image/avif" srcSet="/painel-app-410.avif 410w, /painel-app.avif 820w" sizes="(min-width: 1024px) 560px, 92vw" />
+              <img
+                src="/painel-app.webp"
+                srcSet="/painel-app-410.webp 410w, /painel-app.webp 820w"
+                sizes="(min-width: 1024px) 560px, 92vw"
+                width={820}
+                height={560}
+                loading="lazy"
+                alt="Painel do GreenGoal com jogos do dia, gráfico de estatísticas da partida e cartões de análise"
+                className="relative w-full"
+              />
+            </picture>
             <figcaption className="relative mt-1 text-center text-[11px] text-white/40">Imagem ilustrativa.</figcaption>
           </figure>
         </div>
@@ -216,7 +244,13 @@ function HomePage() {
           onChoose={choose}
           freeAction={
             <Button asChild variant="outline" size="lg" className="w-full border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white">
-              {user ? <Link to="/jogos">Ver jogos de hoje</Link> : <Link to="/auth" search={{ modo: 'cadastro' }}>Criar conta grátis</Link>}
+              {user ? (
+                <Link to="/jogos">Ver jogos de hoje</Link>
+              ) : (
+                <Link to="/auth" search={{ modo: 'cadastro' }}>
+                  Criar conta grátis
+                </Link>
+              )}
             </Button>
           }
         />
@@ -247,7 +281,7 @@ function HomePage() {
       <section className="container-page">
         <div className="relative overflow-hidden rounded-3xl border border-brand-light/30 bg-gradient-to-b from-brand-deep to-ink px-6 py-12 text-center text-white sm:px-12">
           <div className="glow-band pointer-events-none absolute inset-x-0 -bottom-40 h-72 opacity-60" aria-hidden />
-          <img src="/logo.png" alt="" width={520} height={399} className="relative mx-auto w-40 drop-shadow-2xl sm:w-48" />
+          <img src="/logo-384.webp" alt="" width={384} height={295} loading="lazy" className="relative mx-auto w-40 drop-shadow-2xl sm:w-48" />
           <div className="relative mx-auto mt-4 max-w-2xl">
             <h2 className="font-display text-3xl leading-tight font-bold sm:text-5xl">Os jogos de hoje já estão esperando</h2>
             <p className="mt-4 text-lg text-white/75">Veja a grade do dia, a forma dos times e os números de cada partida. Assine o Pro quando quiser liberar tudo.</p>

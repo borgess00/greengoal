@@ -8,6 +8,7 @@ import { optionalAuth, requireAuth } from './auth-middleware'
 import { supabaseAdmin } from '@/integrations/supabase/supabase.server'
 import { asaasConfigured, asaasSandbox } from './asaas.server'
 import { billingCustomer, cancelAsaas, cancelPendingOrders, resumeAsaas, startAsaasCheckout } from './billing.server'
+import { rateLimit } from './rate-limit.server'
 
 export type BillingInfo = { mode: 'asaas' | 'demo'; sandbox: boolean; document: string | null }
 
@@ -38,6 +39,7 @@ export const startCheckout = createServerFn({ method: 'POST' })
       .parse(d),
   )
   .handler(async ({ data, context }): Promise<CheckoutResult> => {
+    await rateLimit('checkout', context.user.id, 6, 600)
     if (asaasConfigured()) {
       const r = await startAsaasCheckout(context.user, data.planId, data.method, data.cpfCnpj)
       return { mode: 'asaas', ...r }
@@ -68,6 +70,7 @@ async function setCancelFlag(userId: string, value: boolean) {
 export const cancelSubscription = createServerFn({ method: 'POST' })
   .middleware([requireAuth])
   .handler(async ({ context }) => {
+    await rateLimit('assinatura', context.user.id, 10, 3600)
     if (asaasConfigured()) return cancelAsaas(context.user.id)
     return setCancelFlag(context.user.id, true)
   })
@@ -75,6 +78,7 @@ export const cancelSubscription = createServerFn({ method: 'POST' })
 export const resumeSubscription = createServerFn({ method: 'POST' })
   .middleware([requireAuth])
   .handler(async ({ context }) => {
+    await rateLimit('assinatura', context.user.id, 10, 3600)
     if (asaasConfigured()) return resumeAsaas(context.user)
     return setCancelFlag(context.user.id, false)
   })

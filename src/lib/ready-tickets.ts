@@ -118,6 +118,9 @@ const LABEL_TO_CODE: Record<string, MarketCode> = {
   'Dupla chance|12': '12',
   'Ambos marcam|Sim': 'ambos_sim',
   'Ambos marcam|Não': 'ambos_nao',
+  'Gols: linha 2.5|Mais de 2.5': 'mais_2_5',
+  'Gols: linha 2.5|Menos de 2.5': 'menos_2_5',
+  // nome antigo (análises gravadas antes da troca)
   'Gols — linha 2.5|Mais de 2.5': 'mais_2_5',
   'Gols — linha 2.5|Menos de 2.5': 'menos_2_5',
 }

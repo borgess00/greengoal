@@ -100,7 +100,7 @@ await step('Minha conta mostra assinatura Asaas; cancelar para a renovação', a
   await page.getByText('Renovação automática pelo Asaas').waitFor()
   await page.getByRole('button', { name: 'Cancelar assinatura' }).click()
   await page.getByRole('button', { name: 'Confirmar cancelamento' }).click()
-  await page.getByText('Cancelada — acesso até o vencimento').waitFor()
+  await page.getByText('Cancelada, com acesso até o vencimento').waitFor()
   const s = await sub()
   assert.equal(s.cancel_at_period_end, true)
   const state = await (await fetch(`${MOCK}/__asaas`)).json()

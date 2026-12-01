@@ -317,7 +317,7 @@ const ODDS_MARKETS: OddsMarketCfg[] = [
   { bet: 'Both Teams Score', name: 'Ambos marcam', values: { Yes: { label: 'Sim', code: 'ambos_sim' }, No: { label: 'Não', code: 'ambos_nao' } } },
   ...(['1.5', '2.5', '3.5'] as const).map((line) => ({
     bet: 'Goals Over/Under',
-    name: `Gols — linha ${line}`,
+    name: `Gols: linha ${line}`,
     values: {
       [`Over ${line}`]: { label: `Mais de ${line}`, code: `mais_${line.replace('.', '_')}` },
       [`Under ${line}`]: { label: `Menos de ${line}`, code: `menos_${line.replace('.', '_')}` },

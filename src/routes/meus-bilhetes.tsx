@@ -49,6 +49,7 @@ export const Route = createFileRoute('/meus-bilhetes')({
     seo({
       title: 'Meus bilhetes',
       description: 'Monte seus bilhetes no GreenGoal e acompanhe sozinho se bateram, com taxa de acerto e resultado em unidades.',
+      noindex: true,
       path: '/meus-bilhetes',
     }),
   component: MeusBilhetesPage,
@@ -120,7 +121,7 @@ function MeusBilhetesPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-bold text-brand-dark">Meus bilhetes</h1>
-          <p className="mt-1 text-muted-foreground">Seus bilhetes salvos. Acompanhe os jogos e veja o resultado — a conferência é automática.</p>
+          <p className="mt-1 text-muted-foreground">Seus bilhetes salvos. Acompanhe os jogos e veja o resultado. A conferência é automática.</p>
         </div>
         <Button asChild>
           <Link to="/jogos" search={{ status: 'proximos' }}>
@@ -290,7 +291,7 @@ function SlipCard({ s }: { s: SlipView }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{x.label}</p>
                 {f ? (
-                  <Link to="/jogo/$id" params={{ id: String(f.id) }} className="flex items-center gap-1.5 truncate text-xs text-muted-foreground hover:text-foreground">
+                  <Link to="/jogo/$id" params={{ id: String(f.id) }} className="-my-3.5 flex items-center gap-1.5 truncate py-3.5 text-xs text-muted-foreground hover:text-foreground">
                     <TeamCrest name={f.home_team_name} logo={f.home_team_logo} size={14} />
                     {f.home_team_name} x {f.away_team_name}
                     <TeamCrest name={f.away_team_name} logo={f.away_team_logo} size={14} />

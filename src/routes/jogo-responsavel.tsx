@@ -4,12 +4,13 @@ import { PageHeader } from '@/components/common/page-header'
 import { Prose } from '@/components/common/prose'
 import { seo } from '@/lib/seo'
 import { SITE } from '@/lib/site'
+import { PageCta } from '@/components/common/page-cta'
 
 export const Route = createFileRoute('/jogo-responsavel')({
-  head: () => seo({ title: 'Jogo responsável', description: 'Orientações para apostar com responsabilidade, sinais de alerta e onde buscar ajuda.', path: '/jogo-responsavel' }),
+  head: () => seo({ title: 'Jogo responsável', description: 'Orientações do GreenGoal para apostar com responsabilidade, sinais de alerta e onde buscar ajuda gratuita no Brasil (CVV, CAPS e grupos).', path: '/jogo-responsavel' }),
   component: () => (
     <>
-      <PageHeader eyebrow="Cuidado" title="Jogo responsável" description="Estatística ajuda a entender o jogo. Ela não elimina o risco." />
+      <PageHeader title="Jogo responsável" description="Estatística ajuda a entender o jogo. Ela não elimina o risco." />
       <div className="container-page py-12">
         <Prose>
           <p>
@@ -18,7 +19,7 @@ export const Route = createFileRoute('/jogo-responsavel')({
           <h2>Boas práticas</h2>
           <ul>
             <li>Aposte apenas dinheiro que você pode perder sem afetar contas, alimentação, moradia ou dívidas.</li>
-            <li>Defina antes um limite de valor e de tempo — e respeite-o.</li>
+            <li>Defina antes um limite de valor e de tempo, e respeite esse limite.</li>
             <li>Nunca tente recuperar perdas aumentando apostas.</li>
             <li>Não aposte sob efeito de álcool, estresse ou emoções fortes.</li>
             <li>Lembre que probabilidade alta não é certeza: eventos prováveis também falham.</li>
@@ -49,6 +50,7 @@ export const Route = createFileRoute('/jogo-responsavel')({
           </div>
           <p>Os Centros de Atenção Psicossocial (CAPS) do SUS também oferecem atendimento gratuito para dependência de jogos.</p>
         </Prose>
+        <PageCta kind="suporte" />
       </div>
     </>
   ),

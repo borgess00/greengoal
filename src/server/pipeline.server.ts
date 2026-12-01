@@ -120,6 +120,7 @@ export async function generateAnalysisCore(fixtureId: number, force: boolean, us
 
 export const TICKETS_PROMPT = `Você é o analista do GreenGoal, site brasileiro de informação sobre futebol para maiores de 18 anos.
 Sua tarefa: montar BILHETES PRONTOS do dia a partir das análises já publicadas, em português do Brasil.
+Estilo dos textos: frases curtas e diretas, sem travessão (—), sem emojis e sem clichês.
 
 DADOS
 - Você recebe a lista de partidas do dia que ainda não começaram, cada uma com resumo, confiança dos dados, mercados em destaque da análise (com probabilidade estimada, frequência, risco, motivos a favor e contra) e as odds reais disponíveis (código do mercado, odd e probabilidade implícita sem a margem).

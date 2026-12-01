@@ -29,7 +29,7 @@ export const Route = createFileRoute('/time/$id')({
   },
   head: ({ loaderData, params }) =>
     seo({
-      title: loaderData ? `${loaderData.name} — forma, jogos e estatísticas` : 'Time',
+      title: loaderData ? `${loaderData.name}: forma, jogos e estatísticas` : 'Time',
       description: loaderData
         ? `${loaderData.name}${loaderData.league ? ` (${loaderData.league})` : ''}: forma recente, últimos resultados, próximos jogos e médias de gols, finalizações, escanteios e cartões.`
         : 'Forma recente, jogos e estatísticas do time.',
@@ -64,7 +64,7 @@ function TimePage() {
           </span>
           <div className="min-w-0 flex-1">
             {t.team.leagueId && (
-              <Link to="/campeonato/$id" params={{ id: String(t.team.leagueId) }} className="flex items-center gap-1.5 text-sm text-emerald-100 hover:text-white">
+              <Link to="/campeonato/$id" params={{ id: String(t.team.leagueId) }} className="tap flex items-center gap-1.5 text-sm text-emerald-100 hover:text-white">
                 {t.team.leagueLogo && <LogoImg src={t.team.leagueLogo} alt="" width={16} height={16} className="size-4 rounded bg-white object-contain p-0.5" />}
                 {t.team.leagueName}
               </Link>

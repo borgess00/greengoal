@@ -315,7 +315,7 @@ export async function runEmails(date: string, log: Log) {
         `Olá, ${first(u)}! Sua conta está pronta.`,
         [
           'No GreenGoal você encontra a grade do dia com forma recente, confrontos diretos, médias de gols, escanteios e cartões, e as análises das partidas.',
-          'Dicas para começar: marque seus <strong>times favoritos</strong> (a estrela ao lado do nome), monte e acompanhe seus bilhetes em <strong>Meus bilhetes</strong> — eles são conferidos sozinhos pelo placar — e instale o app na tela do celular.',
+          'Dicas para começar: marque seus <strong>times favoritos</strong> (a estrela ao lado do nome), monte e acompanhe seus bilhetes em <strong>Meus bilhetes</strong> (eles são conferidos sozinhos pelo placar) e instale o app na tela do celular.',
         ],
         { label: 'Abrir o painel', path: '/painel' },
       ),
@@ -387,7 +387,7 @@ export async function runEmails(date: string, log: Log) {
         emailLayout(
           `${first(u)}, seu resumo da semana`,
           [
-            `Bilhetes conferidos nos últimos 7 dias: <strong>${decided + r.voided}</strong> — ${r.won} ganho(s), ${r.lost} perdido(s)${r.voided ? `, ${r.voided} anulado(s)` : ''}.`,
+            `Bilhetes conferidos nos últimos 7 dias: <strong>${decided + r.voided}</strong>: ${r.won} ganho(s), ${r.lost} perdido(s)${r.voided ? `, ${r.voided} anulado(s)` : ''}.`,
             rate != null ? `Taxa de acerto: <strong>${rate}%</strong> · resultado: <strong>${units > 0 ? '+' : ''}${units.toLocaleString('pt-BR')} unidade(s)</strong>.` : '',
             'Lembre-se: resultado passado não garante resultado futuro. Defina limites e jogue com responsabilidade.',
           ].filter(Boolean),
@@ -452,15 +452,15 @@ export async function runDiscord(date: string, log: Log) {
         )
         await postDiscord('', [
           {
-            title: `⚽ Grandes jogos de hoje (${date.split('-').reverse().join('/')})`,
+            title: `Grandes jogos de hoje (${date.split('-').reverse().join('/')})`,
             url: `${url}/painel`,
             color: 0x16a34a,
             description: `${lines.join('\n')}\n\n🔥 = jogo com 3 ou mais mercados que bateram em 80%+ dos últimos 5 jogos dos dois times.`,
             fields: tickets.length
               ? [
                   {
-                    name: '🎟️ Bilhetes prontos',
-                    value: `${tickets.length} bilhete(s) do dia (${tiers.join(', ')}) — para assinantes: ${url}/bilhetes-prontos`,
+                    name: 'Bilhetes prontos',
+                    value: `${tickets.length} bilhete(s) do dia (${tiers.join(', ')}). Para assinantes: ${url}/bilhetes-prontos`,
                   },
                 ]
               : [],
@@ -500,7 +500,7 @@ export async function runDiscord(date: string, log: Log) {
             } as const
             await postDiscord('', [
               {
-                title: `📊 Como foram os bilhetes prontos (${day.split('-').reverse().join('/')})`,
+                title: `Como foram os bilhetes prontos (${day.split('-').reverse().join('/')})`,
                 url: `${url}/historico`,
                 color: 0x064e3b,
                 description: `${res.map((r) => `${icon[r.status]} **${r.title}** · ${TIER_LABEL[r.tier]}${r.odd ? ` · odd ${r.odd.toFixed(2).replace('.', ',')}` : ''}`).join('\n')}\n\nNo dia: ${s.won} ganho(s), ${s.lost} perdido(s). Histórico completo, com acertos e erros: ${url}/historico`,

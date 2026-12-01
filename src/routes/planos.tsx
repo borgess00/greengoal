@@ -15,18 +15,21 @@ import { seo } from '@/lib/seo'
 import type { PlanRow } from '@/lib/types'
 import { getPlans } from '@/server/plans.functions'
 import { getBillingInfo } from '@/server/billing.functions'
+import { plansJsonLd } from '@/lib/structured-data'
 
 const plansQuery = queryOptions({ queryKey: ['plans'], queryFn: () => getPlans(), staleTime: 10 * 60_000 })
 
 export const Route = createFileRoute('/planos')({
   validateSearch: z.object({ plano: z.enum(['weekly', 'monthly', 'annual']).optional().catch(undefined) }),
-  loader: ({ context }) => context.queryClient.prefetchQuery(plansQuery),
-  head: () =>
-    seo({
-      title: 'Planos de assinatura',
-      description: 'Assine o GreenGoal: semanal R$ 7,90, mensal R$ 16,90 ou anual R$ 99,90. Todos os planos liberam os mesmos recursos.',
+  loader: async ({ context }) => ({ plans: await context.queryClient.ensureQueryData(plansQuery).catch(() => FALLBACK_PLANS) }),
+  head: ({ loaderData }) => ({
+    ...seo({
+      title: 'Planos do GreenGoal Pro',
+      description: 'GreenGoal Pro: estatísticas completas de futebol, análises e bilhetes do dia. Semanal R$ 7,90, mensal R$ 16,90 ou anual R$ 99,90. Sem fidelidade.',
       path: '/planos',
     }),
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify(plansJsonLd(loaderData?.plans ?? FALLBACK_PLANS)) }],
+  }),
   component: PlanosPage,
 })
 
@@ -60,7 +63,7 @@ function PlanosPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Assinatura" title="Escolha seu plano" description="Comece grátis. No GreenGoal Pro, semanal, mensal e anual liberam exatamente os mesmos recursos — muda só o período." />
+      <PageHeader title="Escolha seu plano" description="Comece grátis. No GreenGoal Pro, semanal, mensal e anual liberam os mesmos recursos. Muda só o período." />
       <div className="container-page py-10">
         {active && (
           <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-secondary p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -77,6 +80,7 @@ function PlanosPage() {
         )}
 
         <PricingPlans
+          headingLevel={2}
           plans={plans}
           initial={search.plano ?? 'monthly'}
           onChoose={choose}

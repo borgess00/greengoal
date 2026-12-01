@@ -7,6 +7,7 @@ import type { FixtureRow } from '@/lib/types'
 import { requireAuth } from './auth-middleware'
 import { supabasePublic } from '@/integrations/supabase/supabase.server'
 import { withForms } from './forms.server'
+import { rateLimit } from './rate-limit.server'
 
 export interface FavoriteTeam {
   team_id: number
@@ -37,6 +38,7 @@ export const toggleFavoriteTeam = createServerFn({ method: 'POST' })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
+    await rateLimit('favorito', context.user.id, 120, 3600)
     const db = context.db
     if (data.on) {
       const { error } = await db

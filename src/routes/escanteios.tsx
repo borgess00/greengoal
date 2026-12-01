@@ -24,7 +24,7 @@ export const Route = createFileRoute('/escanteios')({
   head: () =>
     seo({
       title: 'Radar de escanteios',
-      description: 'Médias de escanteios a favor e cedidos de todas as equipes da grade do dia, com amostras e frequências. Recurso para assinantes.',
+      description: 'Radar de escanteios do GreenGoal: médias de escanteios a favor e cedidos de todas as equipes da grade do dia, com amostra. Para assinantes.',
       path: '/escanteios',
     }),
   component: EscanteiosPage,
@@ -66,7 +66,7 @@ function EscanteiosPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Assinantes" title="Radar de escanteios" description="Todas as equipes da grade com amostra disponível, ordenadas pela média combinada de escanteios a favor e cedidos pelo adversário.">
+      <PageHeader eyebrow="Para assinantes Pro" title="Radar de escanteios" description="Todas as equipes da grade com amostra disponível, ordenadas pela média combinada de escanteios a favor e cedidos pelo adversário.">
         <div className="flex items-center gap-2">
           <Button size="icon" variant="white" aria-label="Dia anterior" onClick={() => setDate(addDays(date, -1))}>
             <ChevronLeft className="size-5" />
@@ -82,7 +82,7 @@ function EscanteiosPage() {
           <Info className="mt-0.5 size-4 shrink-0 text-primary" />
           <p>
             As médias são <strong>totais por partida</strong>. A fonte de dados atual (API-Football) não informa o minuto de cada escanteio, então o radar <strong>não estima</strong> escanteios nos
-            primeiros 10 minutos. “Combinada” é a média simples entre escanteios a favor da equipe e cedidos pelo adversário — não é probabilidade. Equipes com menos de {MIN_CORNER_SAMPLE} jogos de
+            primeiros 10 minutos. “Combinada” é a média simples entre escanteios a favor da equipe e cedidos pelo adversário. Não é probabilidade. Equipes com menos de {MIN_CORNER_SAMPLE} jogos de
             amostra ficam no fim da lista.
           </p>
         </div>

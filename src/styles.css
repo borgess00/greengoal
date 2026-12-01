@@ -217,3 +217,46 @@
     transform: scaleX(0);
   }
 }
+
+/* Celular e tablet (toque): áreas de pelo menos 44x44px, sem mudar o visual no computador. */
+@media (pointer: coarse) {
+  :where(button:not([role='switch']), select, textarea, [role='tab'], [role='radio'], [data-slot='button']) {
+    min-height: 2.75rem;
+  }
+  :where(button:not([role='switch']), [data-slot='button']) {
+    min-width: 2.75rem;
+  }
+  :where(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])) {
+    min-height: 2.75rem;
+  }
+  [data-slot='tabs-list'] {
+    height: auto;
+  }
+  /* Links de texto soltos e interruptores: área de toque ampliada por um pseudo-elemento invisível. */
+  .tap,
+  [role='switch'] {
+    position: relative;
+  }
+  .tap::after,
+  [role='switch']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Celular: texto de corpo com pelo menos 16px (legendas pequenas continuam pequenas). */
+@layer utilities {
+  @media (max-width: 639px) {
+    /* p/li com text-sm, ou que herdam de um bloco text-sm; quem pede outro tamanho (ex.: text-xs) continua igual. */
+    main :where(p, li).text-sm,
+    main :where(.text-sm) :where(p, li) {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+  }
+}

@@ -74,7 +74,7 @@ export function CheckoutDialog({ plan, open, onOpenChange, replacing }: { plan: 
             <div>
               <p className="font-semibold">Pagamento seguro pelo Asaas</p>
               <p className="mt-1">
-                Você será levado à página do Asaas para pagar. O acesso é liberado assim que o pagamento for confirmado — no Pix, em instantes; no cartão, após a aprovação.
+                Você será levado à página do Asaas para pagar. O acesso é liberado assim que o pagamento for confirmado: no Pix, em instantes; no cartão, depois da aprovação.
               </p>
               {info.data?.sandbox && <p className="mt-2 font-semibold text-amber-700">Ambiente de testes do Asaas: nenhuma cobrança real.</p>}
             </div>
@@ -83,7 +83,7 @@ export function CheckoutDialog({ plan, open, onOpenChange, replacing }: { plan: 
           <div className="flex gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200" role="alert">
             <FlaskConical className="mt-0.5 size-5 shrink-0" />
             <div>
-              <p className="font-bold">Modo demonstração — nenhuma cobrança será feita.</p>
+              <p className="font-bold">Modo demonstração: nenhuma cobrança será feita.</p>
               <p className="mt-1">O pagamento real ainda não está ativado. Ao confirmar, o acesso é liberado pelo prazo do plano apenas para testes, sem cobrança e sem renovação automática.</p>
             </div>
           </div>

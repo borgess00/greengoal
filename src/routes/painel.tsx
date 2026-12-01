@@ -21,7 +21,7 @@ export const Route = createFileRoute('/painel')({
   head: () =>
     seo({
       title: 'Painel',
-      description: 'Grandes jogos de hoje, destaques do dia com mercados testados por vários ângulos, seus bilhetes e resultados. 18+.',
+      description: 'Painel do GreenGoal: grandes jogos de hoje, destaques do dia com mercados testados por vários ângulos, seus bilhetes e os resultados. 18+.',
       path: '/painel',
     }),
   component: PainelPage,
@@ -51,7 +51,7 @@ function PainelPage() {
         <p className="text-sm text-muted-foreground">{d ? formatGradeDate(d.date).replace(/^\w/, (c) => c.toUpperCase()) : 'Hoje'}</p>
         <h1 className="font-display text-3xl font-bold text-brand-dark">
           {greeting()}
-          {firstName ? `, ${firstName}` : ''} 👋
+          {firstName ? `, ${firstName}` : ''}
         </h1>
       </div>
 
@@ -136,7 +136,7 @@ function SectionTitle({ id, title, link }: { id: string; title: string; link?: {
         {title}
       </h2>
       {link && (
-        <Link to={link.to} className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link to={link.to} className="tap flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
           {link.label} <ArrowRight className="size-4" />
         </Link>
       )}
@@ -330,7 +330,7 @@ function SummaryCard({ d }: { d: DashboardData | undefined }) {
         <h2 id="resumo" className="flex items-center gap-2 font-display text-lg font-bold text-brand-dark">
           <TicketCheck className="size-5 text-primary" /> Meus bilhetes
         </h2>
-        <Link to="/meus-bilhetes" className="text-sm font-semibold text-primary hover:underline">
+        <Link to="/meus-bilhetes" className="tap text-sm font-semibold text-primary hover:underline">
           Abrir
         </Link>
       </div>
@@ -377,7 +377,7 @@ function ResultsCard({ d }: { d: DashboardData | undefined }) {
         <h2 id="resultados" className="font-display text-lg font-bold text-brand-dark">
           Resultados
         </h2>
-        <Link to="/jogos" search={{ status: 'encerrados' }} className="text-sm font-semibold text-primary hover:underline">
+        <Link to="/jogos" search={{ status: 'encerrados' }} className="tap text-sm font-semibold text-primary hover:underline">
           Encerradas
         </Link>
       </div>

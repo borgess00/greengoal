@@ -36,7 +36,7 @@ function CompararPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Ferramenta" title="Comparar times" description="Escolha dois times para ver os números lado a lado, mesmo que eles não se enfrentem hoje.">
+      <PageHeader title="Comparar times" description="Escolha dois times para ver os números lado a lado, mesmo que eles não se enfrentem hoje.">
         <div className="grid max-w-3xl items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
           <TeamPicker label="Primeiro time" selectedId={a} selected={d?.a.team} onPick={(t) => navigate({ search: (s) => ({ ...s, a: t?.id }) })} />
           <span className="hidden size-10 place-items-center rounded-full bg-white/10 sm:grid" aria-hidden>

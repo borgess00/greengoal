@@ -17,7 +17,7 @@ import type { FixtureRow } from '@/lib/types'
 import { getFavoriteFixtures, toggleFavoriteTeam } from '@/server/favorites.functions'
 
 export const Route = createFileRoute('/favoritos')({
-  head: () => seo({ title: 'Favoritos', description: 'Os jogos dos seus times favoritos em um só lugar.', path: '/favoritos' }),
+  head: () => seo({ title: 'Times favoritos', description: 'Os jogos dos seus times favoritos em um só lugar, com forma recente, horário de Brasília e estatísticas de cada partida.', path: '/favoritos', noindex: true }),
   component: FavoritosPage,
 })
 
@@ -42,7 +42,7 @@ function FavoritosPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Favoritos" title="Seus times" description="Toque na estrela ao lado do escudo, na página de qualquer partida, para seguir um time. Os jogos dele aparecem aqui." />
+      <PageHeader title="Seus times" description="Toque na estrela ao lado do escudo, na página de qualquer partida, para seguir um time. Os jogos dele aparecem aqui." />
       <div className="container-page py-8">
         {loading ? (
           <Skeleton className="h-40 w-full rounded-xl" />

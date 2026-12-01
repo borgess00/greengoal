@@ -22,7 +22,7 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute('/auth')({
   validateSearch: searchSchema,
-  head: () => seo({ title: 'Entrar ou criar conta', description: 'Entre na sua conta GreenGoal, crie um cadastro ou recupere sua senha.', path: '/auth' }),
+  head: () => seo({ title: 'Entrar ou criar conta', description: 'Entre na sua conta GreenGoal ou crie um cadastro grátis para salvar bilhetes, seguir times e ver estatísticas de futebol.', path: '/auth', noindex: true }),
   component: AuthPage,
 })
 
@@ -47,11 +47,11 @@ function AuthPage() {
       <div className="container-page relative grid min-h-[calc(100vh-4rem)] place-items-center py-10">
         <div className="w-full max-w-md rounded-2xl bg-card p-6 shadow-lift sm:p-8">
           <div className="mb-6 text-center">
-            <img src="/logo-sm.png" alt="" width={78} height={60} className="mx-auto h-12 w-auto" />
+            <img src="/logo-sm.webp" alt="" width={78} height={60} className="mx-auto h-12 w-auto" />
             <h1 className="mt-2 font-display text-2xl font-bold text-brand-dark">Sua conta GreenGoal</h1>
           </div>
           {!supabaseConfigured && (
-            <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">Autenticação indisponível: o Lovable Cloud ainda não está conectado a este ambiente.</p>
+            <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">O login está indisponível no momento. Tente de novo em alguns minutos.</p>
           )}
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="w-full">

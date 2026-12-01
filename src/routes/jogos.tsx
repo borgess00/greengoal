@@ -50,8 +50,8 @@ export const Route = createFileRoute('/jogos')({
   loader: ({ context, deps }) => context.queryClient.prefetchQuery(gradeQuery(deps.data)),
   head: () =>
     seo({
-      title: 'Partidas',
-      description: 'Partidas do dia ao vivo, próximas e encerradas, com horário de Brasília, forma recente, resultados e estatísticas finais. Organizadas por país e competição.',
+      title: 'Jogos de hoje com estatísticas',
+      description: 'Jogos de futebol de hoje no horário de Brasília: próximos, ao vivo e encerrados, com forma recente, placares e estatísticas finais por campeonato.',
       path: '/jogos',
     }),
   component: JogosPage,
@@ -374,7 +374,7 @@ function MatchPanel({ f }: { f: FixtureRow }) {
             {formatGradeDate(f.grade_date)}
             <HotBadge count={f.hot_markets} />
           </span>
-          <Link to="/campeonato/$id" params={{ id: String(f.league_id) }} className="flex items-center gap-1.5 truncate hover:text-foreground">
+          <Link to="/campeonato/$id" params={{ id: String(f.league_id) }} className="-my-3.5 flex items-center gap-1.5 truncate py-3.5 hover:text-foreground">
             {f.league_logo && <LogoImg src={f.league_logo} alt="" width={14} height={14} className="size-3.5 object-contain" />}
             {f.league_name}
           </Link>
@@ -465,7 +465,7 @@ function TeamHead({ id, name, logo, form }: { id: number; name: string; logo: st
   return (
     <div className="flex min-w-0 flex-col items-center gap-2 text-center">
       <TeamCrest name={name} logo={logo} size={48} />
-      <Link to="/time/$id" params={{ id: String(id) }} className="w-full truncate font-display font-bold hover:text-primary">
+      <Link to="/time/$id" params={{ id: String(id) }} className="-my-3 w-full truncate py-3 font-display font-bold hover:text-primary">
         {name}
       </Link>
       <FormDashes form={form} />

@@ -24,8 +24,8 @@ export const Route = createFileRoute('/campeonato/$id')({
   },
   head: ({ loaderData, params }) =>
     seo({
-      title: loaderData ? `${loaderData.name} — classificação, jogos e médias` : 'Campeonato',
-      description: loaderData ? `${loaderData.name}${loaderData.country ? ` (${countryLabel(loaderData.country)})` : ''}: classificação, próximos jogos, resultados e médias de gols.` : 'Classificação e jogos do campeonato.',
+      title: loaderData ? `${loaderData.name}: classificação e jogos` : 'Campeonato',
+      description: loaderData ? `${loaderData.name}${loaderData.country ? ` (${countryLabel(loaderData.country)})` : ''}: classificação, próximos jogos, resultados e médias de gols, ambos marcam e mandante no GreenGoal.` : 'Classificação e jogos do campeonato.',
       path: `/campeonato/${params.id}`,
     }),
   component: CampeonatoPage,
@@ -85,20 +85,20 @@ function CampeonatoPage() {
                       <tbody className="divide-y">
                         {group.map((r) => (
                           <tr key={r.teamId} className="hover:bg-muted/50">
-                            <td className="px-3 py-2 font-semibold tabular">{r.rank}</td>
-                            <td className="px-3 py-2">
-                              <Link to="/time/$id" params={{ id: String(r.teamId) }} className="flex items-center gap-2 font-semibold hover:text-primary">
+                            <td className="px-3 py-3 font-semibold tabular md:py-2">{r.rank}</td>
+                            <td className="px-3 py-3 md:py-2">
+                              <Link to="/time/$id" params={{ id: String(r.teamId) }} className="tap flex items-center gap-2 font-semibold hover:text-primary">
                                 <TeamCrest name={r.team} logo={r.logo} size={20} />
                                 <span className="truncate">{r.team}</span>
                               </Link>
                             </td>
-                            <td className="px-2 py-2 text-center font-display font-bold tabular">{r.points}</td>
-                            <td className="px-2 py-2 text-center tabular">{r.played ?? '—'}</td>
-                            <td className="px-2 py-2 text-center tabular">{r.win ?? '—'}</td>
-                            <td className="px-2 py-2 text-center tabular">{r.draw ?? '—'}</td>
-                            <td className="px-2 py-2 text-center tabular">{r.lose ?? '—'}</td>
-                            <td className="px-2 py-2 text-center tabular">{r.goalsDiff ?? '—'}</td>
-                            <td className="px-3 py-2">
+                            <td className="px-2 py-3 text-center md:py-2 font-display font-bold tabular">{r.points}</td>
+                            <td className="px-2 py-3 text-center md:py-2 tabular">{r.played ?? '—'}</td>
+                            <td className="px-2 py-3 text-center md:py-2 tabular">{r.win ?? '—'}</td>
+                            <td className="px-2 py-3 text-center md:py-2 tabular">{r.draw ?? '—'}</td>
+                            <td className="px-2 py-3 text-center md:py-2 tabular">{r.lose ?? '—'}</td>
+                            <td className="px-2 py-3 text-center md:py-2 tabular">{r.goalsDiff ?? '—'}</td>
+                            <td className="px-3 py-3 md:py-2">
                               <span className="flex gap-0.5">
                                 {(r.form ?? '')
                                   .slice(-5)

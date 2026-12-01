@@ -46,7 +46,7 @@ export function AgeGate() {
   return (
     <div className="fixed inset-0 z-[100] grid place-items-center bg-[#03261c]/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="age-title">
       <div className="w-full max-w-md rounded-2xl bg-card p-7 text-center shadow-lift">
-        <img src="/logo-sm.png" alt="" width={104} height={80} className="mx-auto mb-3 h-16 w-auto" />
+        <img src="/logo-sm.webp" alt="" width={104} height={80} className="mx-auto mb-3 h-16 w-auto" />
         {answer === null ? (
           <>
             <div className="mx-auto mb-4 grid size-14 place-items-center rounded-full border-4 border-brand-dark font-display text-lg font-bold text-brand-dark">18+</div>

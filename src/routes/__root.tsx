@@ -16,10 +16,21 @@ import { seo } from '@/lib/seo'
 import { SITE } from '@/lib/site'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { registerServiceWorker } from '@/lib/pwa'
+import { siteJsonLd } from '@/lib/structured-data'
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url'
+import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url'
+
+const SUPABASE_ORIGIN = (() => {
+  try {
+    return new URL(import.meta.env.VITE_SUPABASE_URL as string).origin
+  } catch {
+    return ''
+  }
+})()
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => {
-    const base = seo({ title: `${SITE.name} — ${SITE.tagline}`, description: SITE.description })
+    const base = seo({ title: `${SITE.name} | ${SITE.tagline}`, description: SITE.description })
     return {
       meta: [
         { charSet: 'utf-8' },
@@ -33,12 +44,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         ...base.meta,
       ],
       links: [
+        ...(SUPABASE_ORIGIN ? [{ rel: 'preconnect', href: SUPABASE_ORIGIN, crossOrigin: 'anonymous' as const }] : []),
+        // Fontes principais (texto e títulos) carregadas cedo, para o texto não "pular".
+        { rel: 'preload', href: figtreeLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+        { rel: 'preload', href: outfitLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
         { rel: 'stylesheet', href: appCss },
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
       ],
+      scripts: [{ type: 'application/ld+json', children: JSON.stringify(siteJsonLd()) }],
     }
   },
   shellComponent: RootDocument,

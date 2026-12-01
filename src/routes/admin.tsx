@@ -52,7 +52,7 @@ function AdminPage() {
   const [date, setDate] = React.useState(currentGradeDate())
   return (
     <>
-      <PageHeader eyebrow="Administração" title="Painel do GreenGoal" description="Números do negócio, grade e análises, campeonatos e as configurações das automações." />
+      <PageHeader title="Painel do GreenGoal" description="Números do negócio, grade e análises, campeonatos e as configurações das automações." />
       <div className="container-page py-8">
         <Tabs defaultValue="negocio">
           <TabsList>
@@ -397,7 +397,7 @@ function LeaguesPanel() {
         <CardHeader>
           <CardTitle className="text-base">Cobertura</CardTitle>
           <CardDescription>
-            A sincronização busca todas as partidas da data em uma única consulta e mantém apenas os campeonatos habilitados — ampliar a lista não aumenta o número de chamadas da
+            A sincronização busca todas as partidas da data em uma única consulta e mantém apenas os campeonatos habilitados; ampliar a lista não aumenta o número de chamadas da
             sincronização. {enabled} campeonato(s) habilitado(s).
           </CardDescription>
         </CardHeader>

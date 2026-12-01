@@ -4,6 +4,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { requireAuth } from './auth-middleware'
 import { supabaseAdmin } from '@/integrations/supabase/supabase.server'
+import { rateLimit } from './rate-limit.server'
 
 export interface NotifyPrefs {
   bilhetes_prontos: boolean
@@ -53,6 +54,7 @@ export const saveNotifyPrefs = createServerFn({ method: 'POST' })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
+    await rateLimit('prefs', context.user.id, 60, 3600)
     const { error } = await supabaseAdmin().from('profiles').update({ notify_prefs: data.prefs, email_opt_out: data.emailOptOut }).eq('id', context.user.id)
     if (error) throw new Error(PENDING)
     return { ok: true }
@@ -72,6 +74,7 @@ export const savePushSubscription = createServerFn({ method: 'POST' })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
+    await rateLimit('push', context.user.id, 10, 3600)
     const db = supabaseAdmin()
     const { count } = await db.from('push_subscriptions').select('endpoint', { count: 'exact', head: true }).eq('user_id', context.user.id)
     if ((count ?? 0) >= 10) throw new Error('Limite de 10 aparelhos com notificação. Desligue em algum aparelho antigo.')

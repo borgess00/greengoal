@@ -28,7 +28,7 @@ export function FavoriteStar({ teamId, teamName, teamLogo, className }: { teamId
     },
     onError: (e) => toast.error(errorMessage(e)),
   })
-  const base = cn('grid size-9 place-items-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/25', className)
+  const base = cn('tap grid size-9 place-items-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/25', className)
   if (!user) {
     return (
       <Link to="/auth" search={{ redirect: location.href }} className={base} aria-label={`Entre para favoritar ${teamName}`} title="Entre para favoritar">

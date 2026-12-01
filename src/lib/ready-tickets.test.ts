@@ -11,7 +11,7 @@ const fixtures: TicketFixtureInfo[] = [
     local_time: '14:30',
     odds: oddsByCode([
       { market: 'Resultado final', bookmaker: 'William Hill', margin: 9.4, options: [{ label: 'Fora', code: 'fora', odd: 2.05, implied: 44.6 }] },
-      { market: 'Gols — linha 2.5', bookmaker: 'William Hill', margin: 5, options: [{ label: 'Mais de 2.5', odd: 1.8, implied: 54.8 } as never] },
+      { market: 'Gols: linha 2.5', bookmaker: 'William Hill', margin: 5, options: [{ label: 'Mais de 2.5', odd: 1.8, implied: 54.8 } as never] },
     ]),
   },
   { id: 2, home: 'Arsenal', away: 'Chelsea', league: 'Premier League', kickoff_at: '2026-10-27T16:00:00Z', local_time: '13:00', odds: {} },

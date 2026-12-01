@@ -25,7 +25,7 @@ export function RadarChart({ series, size = 300 }: { series: RadarSeries[]; size
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-[320px]" role="img" aria-label={`Radar comparativo: ${series.map((s) => `${s.name} — ${RADAR_AXES.map((a) => `${a} ${s.values[a] ?? 'sem dado'}`).join(', ')}`).join('; ')}`}>
+      <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-[320px]" role="img" aria-label={`Radar comparativo: ${series.map((s) => `${s.name}: ${RADAR_AXES.map((a) => `${a} ${s.values[a] ?? 'sem dado'}`).join(', ')}`).join('; ')}`}>
         {[25, 50, 75, 100].map((v) => (
           <polygon key={v} points={ring(v)} fill={v === 100 ? 'var(--secondary)' : 'none'} fillOpacity={v === 100 ? 0.5 : 1} stroke="var(--border)" />
         ))}

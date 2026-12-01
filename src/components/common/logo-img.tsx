@@ -10,5 +10,5 @@ export function LogoImg({ src, ...props }: Omit<React.ComponentProps<'img'>, 'sr
   const chain = [cached, src].filter(Boolean) as string[]
   const ref = useImageFallback(step, () => setStep((s) => s + 1))
   if (!chain[step]) return null
-  return <img {...props} ref={ref} src={chain[step]} onError={() => setStep((s) => s + 1)} />
+  return <img loading="lazy" decoding="async" {...props} ref={ref} src={chain[step]} onError={() => setStep((s) => s + 1)} />
 }

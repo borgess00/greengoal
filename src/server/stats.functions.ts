@@ -11,6 +11,7 @@ import { optionalAuth } from './auth-middleware'
 import { userHasActiveSubscription, userIsAdmin } from './access.server'
 import { supabaseAdmin } from '@/integrations/supabase/supabase.server'
 import { withForms } from './forms.server'
+import { clientIp, rateLimit } from './rate-limit.server'
 
 type Recent = {
   lastFixtures?: { home?: ApiFixture[]; away?: ApiFixture[] } | null
@@ -185,6 +186,7 @@ export const getFeaturedMatch = createServerFn({ method: 'GET' }).handler(async 
 export const searchFixtures = createServerFn({ method: 'GET' })
   .validator((d: { q: string }) => z.object({ q: z.string().trim().max(60) }).parse(d))
   .handler(async ({ data }) => {
+    await rateLimit('busca', clientIp(), 90, 60)
     // Remove caracteres especiais da sintaxe de filtro do PostgREST.
     const q = data.q.replace(/[,()%*\\:."']/g, ' ').replace(/\s+/g, ' ').trim()
     if (q.length < 2) return { q, fixtures: [] as FixtureRow[] }

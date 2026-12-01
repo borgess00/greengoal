@@ -31,3 +31,7 @@ conferência automática quando o jogo acaba, bloqueio de inserção direta e ba
 histórico público conferido pelo placar, selo de jogo quente, bilhete em imagem (PNG), aba Notificações gravando as
 preferências, Admin › Negócio com o gerador de chaves VAPID, script do placar ao vivo (desligado/ligado) e
 `e2e/notify-check.ts` (chaves VAPID aceitas pelo web-push, layout dos e-mails e Discord sem repetir, contra o mock).
+
+`e2e/mobile-375.mjs` audita 24 páginas em 375px (rolagem horizontal, texto de corpo < 16px, áreas de toque < 44px;
+`--detalhes` lista cada item). `e2e/seo-check.mjs` confere o HTML entregue pelo servidor: title até 60, description até
+155, um H1, hierarquia de títulos, alt, canonical, Open Graph, JSON-LD e noindex nas páginas privadas.

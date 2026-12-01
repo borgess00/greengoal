@@ -11,10 +11,11 @@ import { formatGradeDate } from '@/lib/grade'
 import { seo } from '@/lib/seo'
 import type { FixtureRow } from '@/lib/types'
 import { searchFixtures } from '@/server/stats.functions'
+import { PageCta } from '@/components/common/page-cta'
 
 export const Route = createFileRoute('/busca')({
   validateSearch: z.object({ q: z.string().max(60).optional().catch(undefined) }),
-  head: () => seo({ title: 'Buscar jogos', description: 'Encontre jogos por time ou campeonato.', path: '/busca' }),
+  head: () => seo({ title: 'Buscar jogos e times', description: 'Busque jogos de futebol por time ou campeonato nos últimos e nos próximos 7 dias, com estatísticas e análise de cada partida.', path: '/busca' }),
   component: BuscaPage,
 })
 
@@ -45,7 +46,7 @@ function BuscaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Busca" title="Buscar jogos" description="Digite o nome de um time ou campeonato. A busca cobre os jogos carregados dos últimos e dos próximos 7 dias.">
+      <PageHeader title="Buscar jogos" description="Digite o nome de um time ou campeonato. A busca cobre os jogos carregados dos últimos e dos próximos 7 dias.">
         <form
           role="search"
           onSubmit={(e) => {
@@ -94,6 +95,7 @@ function BuscaPage() {
             ))}
           </div>
         )}
+        <PageCta kind="jogos" />
       </div>
     </>
   )

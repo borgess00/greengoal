@@ -55,7 +55,7 @@ function PerfilPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Minha conta" title={me?.fullName ? `Olá, ${me.fullName.split(' ')[0]}` : 'Minha conta'} description={me?.email ?? undefined}>
+      <PageHeader title={me?.fullName ? `Olá, ${me.fullName.split(' ')[0]}` : 'Minha conta'} description={me?.email ?? undefined}>
         <Button
           variant="white"
           size="sm"
@@ -249,7 +249,7 @@ function AssinaturaTab() {
   const pendingCard = pending.data ? (
     <Card className="mb-6 border-amber-300 bg-amber-50/60 dark:border-amber-500/30 dark:bg-amber-500/10">
       <CardHeader>
-        <CardTitle className="text-lg">Pedido aguardando pagamento — plano {pending.data.plans?.name}</CardTitle>
+        <CardTitle className="text-lg">Pedido aguardando pagamento: plano {pending.data.plans?.name}</CardTitle>
         <CardDescription>O acesso é liberado automaticamente assim que o Asaas confirmar o pagamento. No Pix, costuma levar poucos segundos.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
@@ -261,7 +261,7 @@ function AssinaturaTab() {
           </Button>
         )}
         <Button variant="outline" onClick={() => pending.refetch().then(() => queryClient.invalidateQueries({ queryKey: ['me'] }))}>
-          Já paguei — atualizar
+          Já paguei, atualizar
         </Button>
         <Button variant="ghost" onClick={() => dropOrder.mutate()} disabled={dropOrder.isPending}>
           Desistir do pedido
@@ -314,7 +314,7 @@ function AssinaturaTab() {
         <CardHeader>
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle className="text-2xl">Plano {sub.plan_name}</CardTitle>
-            {sub.cancel_at_period_end ? <Badge variant="warning">Cancelada — acesso até o vencimento</Badge> : <Badge variant="success">Ativa</Badge>}
+            {sub.cancel_at_period_end ? <Badge variant="warning">Cancelada, com acesso até o vencimento</Badge> : <Badge variant="success">Ativa</Badge>}
             {sub.provider === 'demo' && <Badge variant="outline">Demonstração</Badge>}
           </div>
           <CardDescription>Início em {formatDate(sub.current_period_start)}.</CardDescription>

@@ -80,6 +80,11 @@ export function Header({ app = false }: { app?: boolean }) {
             )}
           </div>
 
+          {showSubscribe && (
+            <Button asChild size="sm" className="h-9 bg-brand-light px-3 text-ink hover:bg-brand-light/90 sm:hidden">
+              <Link to="/planos">Assinar</Link>
+            </Button>
+          )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="border-white/20 bg-white/5 text-white hover:bg-white/15 hover:text-white lg:hidden" aria-label="Abrir menu">

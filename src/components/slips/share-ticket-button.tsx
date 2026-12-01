@@ -17,7 +17,7 @@ export function ShareTicketButton({ ticket, filename = 'bilhete-greengoal.png', 
         setBusy(true)
         try {
           const blob = await renderTicketImage(ticket)
-          const r = await shareOrDownload(blob, filename, `${ticket.title} — GreenGoal`)
+          const r = await shareOrDownload(blob, filename, `${ticket.title} | GreenGoal`)
           if (r === 'downloaded') toast.success('Imagem do bilhete baixada.')
         } catch {
           toast.error('Não foi possível gerar a imagem.')

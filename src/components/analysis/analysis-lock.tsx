@@ -25,7 +25,7 @@ export function AnalysisLock({ needsLogin, redirect }: { needsLogin: boolean; re
           </div>
           <h3 className="font-display text-xl font-bold text-brand-dark">Análise exclusiva para assinantes</h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Importância do jogo, confrontos, forma, probabilidades, gols, escanteios, cartões, árbitro e finalizadores — tudo em um só lugar.
+            Importância do jogo, confrontos, forma, probabilidades, gols, escanteios, cartões, árbitro e finalizadores, tudo em um só lugar.
           </p>
           <div className="mt-5 flex flex-col gap-2">
             <Button asChild size="lg">
@@ -34,7 +34,7 @@ export function AnalysisLock({ needsLogin, redirect }: { needsLogin: boolean; re
             {needsLogin && (
               <Button asChild variant="ghost">
                 <Link to="/auth" search={{ redirect }}>
-                  Já sou assinante — entrar
+                  Já sou assinante? Entrar
                 </Link>
               </Button>
             )}

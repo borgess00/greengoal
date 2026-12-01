@@ -46,15 +46,15 @@ export function Footer() {
           ]}
         />
         <div>
-          <h3 className="mb-3 font-display text-sm font-semibold tracking-wide text-white uppercase">Contato</h3>
-          <a href={`mailto:${SITE.contactEmail}`} className="flex items-center gap-2 text-sm text-emerald-100/90 hover:text-white">
+          <h2 className="mb-3 font-display text-sm font-semibold tracking-wide text-white uppercase">Contato</h2>
+          <a href={`mailto:${SITE.contactEmail}`} className="flex min-h-11 items-center gap-2 text-sm text-emerald-100/90 hover:text-white md:min-h-0">
             <Mail className="size-4" /> {SITE.contactEmail}
           </a>
           <a
             href={SITE.supportDiscord}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#5865F2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#4752c4]"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5865F2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#4752c4]"
           >
             <MessageCircle className="size-4" /> Suporte no Discord
           </a>
@@ -86,11 +86,11 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: Array<{ to: string; label: string }> }) {
   return (
     <div>
-      <h3 className="mb-3 font-display text-sm font-semibold tracking-wide text-white uppercase">{title}</h3>
-      <ul className="space-y-2 text-sm">
+      <h2 className="mb-3 font-display text-sm font-semibold tracking-wide text-white uppercase">{title}</h2>
+      <ul className="text-sm md:space-y-2">
         {links.map((l) => (
           <li key={l.to}>
-            <Link to={l.to} className="text-emerald-100/85 transition hover:text-white">
+            <Link to={l.to} className="inline-flex min-h-11 min-w-11 items-center text-emerald-100/85 transition hover:text-white md:min-h-0">
               {l.label}
             </Link>
           </li>

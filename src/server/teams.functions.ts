@@ -12,6 +12,7 @@ import { optionalAuth } from './auth-middleware'
 import { userHasActiveSubscription, userIsAdmin } from './access.server'
 import { supabaseAdmin } from '@/integrations/supabase/supabase.server'
 import { withForms } from './forms.server'
+import { clientIp, rateLimit } from './rate-limit.server'
 
 const FIXTURE_COLUMNS =
   'id, grade_date, kickoff_at, local_time, league_id, league_name, league_country, league_logo, league_round, season, home_team_id, home_team_name, home_team_logo, away_team_id, away_team_name, away_team_logo, venue, status_short, status_long, elapsed, goals_home, goals_away, ft_home, ft_away, ht_home, ht_away, referee, has_analysis, updated_at'
@@ -151,6 +152,7 @@ export const getLeague = createServerFn({ method: 'GET' })
 export const searchTeams = createServerFn({ method: 'GET' })
   .validator((d: { q: string }) => z.object({ q: z.string().trim().max(40) }).parse(d))
   .handler(async ({ data }) => {
+    await rateLimit('busca-times', clientIp(), 90, 60)
     const q = data.q.replace(/[,()%*\\:."']/g, ' ').trim()
     if (q.length < 2) return [] as TeamInfo[]
     const { data: rows } = await supabaseAdmin()

@@ -3,12 +3,13 @@ import { PageHeader } from '@/components/common/page-header'
 import { Prose } from '@/components/common/prose'
 import { seo } from '@/lib/seo'
 import { SITE } from '@/lib/site'
+import { PageCta } from '@/components/common/page-cta'
 
 export const Route = createFileRoute('/privacidade')({
-  head: () => seo({ title: 'Política de privacidade', description: 'Quais dados o GreenGoal coleta, para quê, como protege e quais são os seus direitos segundo a LGPD.', path: '/privacidade' }),
+  head: () => seo({ title: 'Política de privacidade', description: 'Quais dados o GreenGoal coleta, para quê, como protege e quais são os seus direitos segundo a Lei Geral de Proteção de Dados (LGPD).', path: '/privacidade' }),
   component: () => (
     <>
-      <PageHeader eyebrow="Institucional" title="Política de privacidade" description="Em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018). Última atualização: outubro de 2026." />
+      <PageHeader title="Política de privacidade" description="Em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018). Última atualização: outubro de 2026." />
       <div className="container-page py-12">
         <Prose>
           <h2>Dados que coletamos</h2>
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/privacidade')({
           <h2>Compartilhamento</h2>
           <p>
             Usamos provedores de infraestrutura (hospedagem, banco de dados e autenticação). Os dados das partidas vêm da API-Football e as análises são redigidas por um provedor de inteligência
-            artificial que recebe apenas dados esportivos — nunca dados pessoais. Não vendemos seus dados.
+            artificial que recebe apenas dados esportivos, nunca dados pessoais. Não vendemos seus dados.
           </p>
           <h2>Segurança</h2>
           <p>
@@ -44,6 +45,7 @@ export const Route = createFileRoute('/privacidade')({
             Para exercer seus direitos: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
           </p>
         </Prose>
+        <PageCta kind="suporte" />
       </div>
     </>
   ),

@@ -3,12 +3,13 @@ import { PageHeader } from '@/components/common/page-header'
 import { Prose } from '@/components/common/prose'
 import { seo } from '@/lib/seo'
 import { SITE } from '@/lib/site'
+import { PageCta } from '@/components/common/page-cta'
 
 export const Route = createFileRoute('/termos')({
   head: () => seo({ title: 'Termos de uso', description: 'Condições de uso do GreenGoal: público 18+, natureza informativa do conteúdo, assinaturas e responsabilidades.', path: '/termos' }),
   component: () => (
     <>
-      <PageHeader eyebrow="Institucional" title="Termos de uso" description="Última atualização: outubro de 2026." />
+      <PageHeader title="Termos de uso" description="Última atualização: outubro de 2026." />
       <div className="container-page py-12">
         <Prose>
           <p>Ao acessar ou usar o GreenGoal você concorda com estes termos. Se não concordar, não utilize o serviço.</p>
@@ -52,6 +53,7 @@ export const Route = createFileRoute('/termos')({
             <Link to="/jogo-responsavel">Jogo responsável</Link>.
           </p>
         </Prose>
+        <PageCta kind="suporte" />
       </div>
     </>
   ),

@@ -7,7 +7,7 @@ export const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: 'De onde vêm os dados?',
-    a: 'As partidas, placares, estatísticas de equipes e jogadores, confrontos diretos e previsões vêm da API-Football (API-Sports). Os dados ficam armazenados no nosso banco e as páginas consultam esse banco — nunca chamam a API diretamente pelo navegador.',
+    a: 'As partidas, placares, estatísticas de equipes e jogadores, confrontos diretos e previsões vêm da API-Football (API-Sports). Os dados ficam armazenados no nosso banco e as páginas consultam esse banco. O navegador nunca chama a API diretamente.',
   },
   {
     q: 'Como as análises são escritas?',
@@ -19,11 +19,11 @@ export const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: 'O que são os bilhetes prontos?',
-    a: 'Todos os dias, depois que as análises ficam prontas, a IA monta bilhetes em quatro faixas de odd total — baixa (até 2,00), média (até 5,00), alta (até 15,00) e altíssima (acima disso) — usando apenas os mercados com mais sustentação nos dados. Quando todas as seleções têm odd da fonte, o site recalcula a odd total e coloca o bilhete na faixa certa. Quanto maior a odd, menor a chance. Você pode salvar um bilhete pronto em “Meus bilhetes” para acompanhar. A odd muda até o início do jogo e nenhum bilhete tem garantia de resultado.',
+    a: 'Todos os dias, depois que as análises ficam prontas, a IA monta bilhetes em quatro faixas de odd total (baixa até 2,00, média até 5,00, alta até 15,00 e altíssima acima disso), usando apenas os mercados com mais sustentação nos dados. Quando todas as seleções têm odd da fonte, o site recalcula a odd total e coloca o bilhete na faixa certa. Quanto maior a odd, menor a chance. Você pode salvar um bilhete pronto em “Meus bilhetes” para acompanhar. A odd muda até o início do jogo e nenhum bilhete tem garantia de resultado.',
   },
   {
     q: 'Os bilhetes prontos acertam?',
-    a: 'Às vezes sim, às vezes não — e mostramos os dois. A página “Histórico de acertos” é pública e lista todos os bilhetes prontos dos dias que já passaram, conferidos pelo placar do tempo normal, com a taxa de acerto por faixa de odd e por mês. Resultado passado não garante resultado futuro.',
+    a: 'Às vezes sim, às vezes não, e mostramos os dois. A página “Histórico de acertos” é pública e lista todos os bilhetes prontos dos dias que já passaram, conferidos pelo placar do tempo normal, com a taxa de acerto por faixa de odd e por mês. Resultado passado não garante resultado futuro.',
   },
   {
     q: 'O que é o selo “Jogo quente”?',
@@ -39,11 +39,11 @@ export const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: 'De onde vêm os números do painel “Estatísticas” da partida?',
-    a: 'Dos últimos jogos de cada equipe registrados pela API-Football: placar, finalizações, escanteios, cartões e posse. Você escolhe o recorte (últimos 5, 10 ou todos os disponíveis). Quando a fonte não traz a estatística detalhada de um jogo, a média usa só os jogos que têm o dado e o painel informa quantos foram. A “Leitura da partida” é um texto automático feito só com esses números — não é recomendação.',
+    a: 'Dos últimos jogos de cada equipe registrados pela API-Football: placar, finalizações, escanteios, cartões e posse. Você escolhe o recorte (últimos 5, 10 ou todos os disponíveis). Quando a fonte não traz a estatística detalhada de um jogo, a média usa só os jogos que têm o dado e o painel informa quantos foram. A “Leitura da partida” é um texto automático feito só com esses números. Não é recomendação.',
   },
   {
     q: 'O que são os “Mercados por ângulo”?',
-    a: 'Para cada mercado (mais de 1,5 gols, ambos marcam, time marca, escanteios, cartões…) mostramos em quantos jogos ele aconteceu, olhando o time por vários ângulos: últimos 10 e 5 jogos, jogando em casa ou fora, na mesma competição e no confronto direto. Ex.: “7/10 nos últimos 10 jogos”. É frequência do passado — ajuda a ver se um padrão é consistente ou só uma fase, mas não é previsão nem garantia.',
+    a: 'Para cada mercado (mais de 1,5 gols, ambos marcam, time marca, escanteios, cartões…) mostramos em quantos jogos ele aconteceu, olhando o time por vários ângulos: últimos 10 e 5 jogos, jogando em casa ou fora, na mesma competição e no confronto direto. Ex.: “7/10 nos últimos 10 jogos”. É frequência do passado: ajuda a ver se um padrão é consistente ou só uma fase, mas não é previsão nem garantia.',
   },
   {
     q: 'O radar de escanteios mostra escanteios nos primeiros 10 minutos?',

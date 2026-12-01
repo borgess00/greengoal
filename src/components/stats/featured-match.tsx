@@ -25,7 +25,7 @@ export function FeaturedMatchCard({ data }: { data: FeaturedMatch }) {
           <p className="text-xs font-bold tracking-[0.16em] text-primary uppercase">Destaque do dia</p>
           <h2 className="font-display text-2xl font-bold text-brand-dark">Estatísticas da partida</h2>
         </div>
-        <Link to="/jogo/$id" params={{ id: String(f.id) }} hash="estatisticas" className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-brand-dark">
+        <Link to="/jogo/$id" params={{ id: String(f.id) }} hash="estatisticas" className="tap flex items-center gap-1 text-sm font-semibold text-primary hover:text-brand-dark">
           Ver estatísticas completas <ArrowRight className="size-4" />
         </Link>
       </div>

@@ -19,8 +19,8 @@ export const Route = createFileRoute('/historico')({
   loader: ({ context }) => context.queryClient.prefetchQuery(historyQuery),
   head: () =>
     seo({
-      title: 'Histórico dos bilhetes prontos',
-      description: 'Taxa de acerto real dos bilhetes prontos do GreenGoal, por faixa de odd e por mês, conferida pelo placar. Resultados passados não garantem resultados futuros.',
+      title: 'Histórico de acertos dos bilhetes',
+      description: 'Taxa de acerto real dos bilhetes prontos do GreenGoal, por faixa de odd e por mês, conferida pelo placar. Passado não garante resultado futuro.',
       path: '/historico',
     }),
   component: HistoricoPage,
@@ -44,10 +44,8 @@ function HistoricoPage() {
   const s = data?.summary
   return (
     <>
-      <PageHeader
-        eyebrow="Transparência"
-        title="Histórico dos bilhetes prontos"
-        description="Todos os bilhetes prontos dos dias que já passaram, conferidos pelo placar do tempo normal. Mostramos os acertos e os erros — passado não garante resultado futuro."
+      <PageHeader       title="Histórico dos bilhetes prontos"
+        description="Todos os bilhetes prontos dos dias que já passaram, conferidos pelo placar do tempo normal. Mostramos os acertos e os erros. Passado não garante resultado futuro."
       />
       <div className="container-page space-y-8 py-8">
         {!s ? (
@@ -157,7 +155,7 @@ function Icon({ s }: { s: HistoryTicket['selections'][number]['status'] }) {
 function HistoryCard({ t }: { t: HistoryTicket }) {
   const st = STATUS[t.status]
   return (
-    <article className="enter-up rounded-2xl border bg-card p-4 shadow-soft">
+    <article className="enter-up min-w-0 rounded-2xl border bg-card p-4 shadow-soft">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">

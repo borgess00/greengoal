@@ -42,7 +42,7 @@ export const Route = createFileRoute('/jogo/$id')({
   head: ({ loaderData, params }) =>
     loaderData
       ? seo({
-          title: `${loaderData.title} — análise e estatísticas`,
+          title: `${loaderData.title}: estatísticas e análise`,
           description: `${loaderData.title} pelo ${loaderData.league}, ${formatGradeDate(loaderData.date).toLowerCase()} às ${loaderData.time} (Brasília). Confrontos diretos, forma recente, gols, cartões e finalizadores.`,
           path: `/jogo/${params.id}`,
         })
@@ -88,12 +88,15 @@ function JogoPage() {
       <section className="hero-pitch relative overflow-hidden text-white">
         <div className="pitch-lines absolute inset-0 opacity-60" aria-hidden />
         <div className="container-page relative py-8 sm:py-12">
-          <Link to="/jogos" search={{ data: fixture.grade_date }} className="mb-6 inline-flex items-center gap-1 text-sm font-semibold text-emerald-100 hover:text-white">
+          <h1 className="sr-only">
+            {fixture.home_team_name} x {fixture.away_team_name}: estatísticas e análise
+          </h1>
+          <Link to="/jogos" search={{ data: fixture.grade_date }} className="tap mb-6 inline-flex items-center gap-1 text-sm font-semibold text-emerald-100 hover:text-white">
             <ArrowLeft className="size-4" /> Jogos de {formatGradeDate(fixture.grade_date).toLowerCase()}
           </Link>
           <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
             {fixture.league_logo && <LogoImg src={fixture.league_logo} alt="" width={22} height={22} className="size-5 rounded bg-white object-contain p-0.5" />}
-            <Link to="/campeonato/$id" params={{ id: String(fixture.league_id) }} className="font-semibold hover:underline">
+            <Link to="/campeonato/$id" params={{ id: String(fixture.league_id) }} className="tap font-semibold hover:underline">
               {fixture.league_name}
             </Link>
             {fixture.league_round && <span className="text-emerald-100/80">· {fixture.league_round}</span>}
@@ -225,7 +228,7 @@ function TeamBlock({ id, name, logo, label }: { id: number; name: string; logo: 
         </div>
         <FavoriteStar teamId={id} teamName={name} teamLogo={logo} className="absolute -top-2 -right-3 size-8 bg-brand-deep/70" />
       </div>
-      <Link to="/time/$id" params={{ id: String(id) }} className="font-display text-base leading-tight font-bold hover:underline sm:text-xl">
+      <Link to="/time/$id" params={{ id: String(id) }} className="tap font-display text-base leading-tight font-bold hover:underline sm:text-xl">
         {name}
       </Link>
       <p className="text-[11px] tracking-wider text-emerald-100/70 uppercase">{label}</p>

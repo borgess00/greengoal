@@ -26,8 +26,8 @@ export const Route = createFileRoute('/bilhetes-prontos')({
   }),
   head: () =>
     seo({
-      title: 'Bilhetes prontos do dia',
-      description: 'Bilhetes do dia montados a partir das análises, em quatro faixas: odd baixa, média, alta e altíssima, com odds e probabilidades estimadas. Recurso para assinantes. 18+.',
+      title: 'Bilhetes prontos de futebol do dia',
+      description: 'Bilhetes de futebol do dia em quatro faixas de odd (baixa, média, alta e altíssima), montados a partir das análises, com odds. Para assinantes. 18+.',
       path: '/bilhetes-prontos',
     }),
   component: BilhetesProntosPage,
@@ -84,7 +84,7 @@ function BilhetesProntosPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Assinantes"
+        eyebrow="Para assinantes Pro"
         title="Bilhetes prontos"
         description="Montados a partir das análises do dia em quatro faixas: odd baixa, média, alta e altíssima. Quanto maior a odd, menor a chance. Informação estatística, não garantia de resultado."
       >
@@ -203,7 +203,7 @@ function BilhetesProntosPage() {
         </p>
         <p className="mt-8 rounded-xl bg-muted/70 p-4 text-sm text-muted-foreground">
           <strong className="text-foreground">Como ler:</strong> a odd total multiplica as odds informadas pela fonte no momento da análise e muda até o início dos jogos. A “chance combinada”
-          multiplica as probabilidades estimadas, supondo jogos independentes — é uma estimativa, não uma certeza. Bilhetes informativos: não há garantia de lucro.
+          multiplica as probabilidades estimadas, supondo jogos independentes. É uma estimativa, não uma certeza. Bilhetes informativos: não há garantia de lucro.
         </p>
         <RiskNotice className="mt-6" />
       </div>
@@ -272,7 +272,7 @@ function TicketCard({ ticket }: { ticket: ReadyTicket }) {
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Clock className="size-3" /> {s.horario} · {s.liga}
                 </p>
-                <Link to="/jogo/$id" params={{ id: String(s.fixture_id) }} className="font-semibold hover:underline">
+                <Link to="/jogo/$id" params={{ id: String(s.fixture_id) }} className="tap font-semibold hover:underline">
                   {s.jogo}
                 </Link>
                 <p className="mt-0.5 text-sm font-semibold text-primary">{s.mercado}</p>

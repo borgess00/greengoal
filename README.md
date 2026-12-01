@@ -57,6 +57,7 @@ public/                   logo, ícones 192/512, manifesto, og-image
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD` | **segredo** (GitHub) | e-mails automáticos pelo Gmail (senha de app, não a senha da conta) |
 | `SITE_URL` | variável (GitHub) | endereço do site nos links de e-mails e do Discord (padrão: greengoalanalises.netlify.app) |
 | `AO_VIVO` | variável (GitHub) | `on` liga o workflow do placar ao vivo |
+| `VITE_SITE_URL` | público (Netlify) | domínio oficial usado em canonical, Open Graph, sitemap e JSON-LD (padrão: https://greengoalanalises.netlify.app) |
 
 Chaves privadas nunca vão para o navegador, para arquivos públicos ou para o repositório (`.env` está no `.gitignore`).
 Arquivos `*.server.ts` são bloqueados no bundle do cliente pelo TanStack Start.
@@ -149,6 +150,15 @@ Aplicar as migrações no Lovable Cloud / Supabase: `supabase db push` (ou cole 
   notificações no aparelho (bilhetes prontos, times favoritos, bilhetes conferidos), e-mails (boas-vindas, plano perto de vencer, resumo semanal às segundas; respeitam `profiles.email_opt_out`) e Discord (grandes jogos de manhã; resultado dos bilhetes prontos depois). Envio único via `notification_log` / `sync_runs`.
 - **Placar ao vivo** (opcional): `.github/workflows/ao-vivo.yml` + `scripts/ao-vivo.mjs`, a cada 20 min das 09h à 00h, só com a variável `AO_VIVO=on` **e** `live_enabled` no Admin. Exige plano pago da API-Football. Em repositório privado, conta minutos do GitHub Actions (~45 execuções/dia).
 - **Admin › Negócio**: cadastros, assinantes por plano, receita/MRR, cancelamentos, uso de Meus bilhetes, cota das APIs, estado das automações e gerador das chaves VAPID.
+
+## Segurança, SEO e celular (auditoria de 01/12/2026)
+
+- `src/start.ts`: cabeçalhos de segurança em todas as respostas (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP, HSTS) e filtro de erros das funções de servidor (`src/lib/safe-error.ts`): o usuário vê mensagem simples; detalhe técnico vai para o log. Estáticos recebem os cabeçalhos pelo `netlify.toml`.
+- Limite de tentativas (`hit_rate_limit` no banco, `src/server/rate-limit.server.ts`): checkout, assinatura, bilhetes, favoritos, notificações e buscas. Login e cadastro têm o limite próprio do Supabase Auth.
+- Senhas: só no Supabase Auth (bcrypt); nenhuma tabela do site guarda senha.
+- `/sitemap.xml` e `/robots.txt` gerados pelo servidor; JSON-LD `Organization` + `WebSite` (busca) em todas as páginas e `Product` com os planos em `/planos`.
+- Celular: áreas de toque de 44px e texto de corpo de 16px em telas de toque/pequenas (`src/styles.css`), sem mudar o computador.
+- Testes: `e2e/mobile-375.mjs` (rolagem, texto, toque em 375px) e `e2e/seo-check.mjs` (title, description, H1, hierarquia, alt, canonical, OG, JSON-LD).
 
 ## Pendências (não declarar como prontas)
 

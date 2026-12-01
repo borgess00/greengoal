@@ -17,7 +17,7 @@ export const Route = createFileRoute('/sobre')({
 function SobrePage() {
   return (
     <>
-      <PageHeader eyebrow="Sobre" title="Futebol explicado em números" description="O GreenGoal organiza dados de partidas para você entender cada jogo com mais clareza — sem promessas." />
+      <PageHeader title="Futebol explicado em números" description="O GreenGoal organiza dados de partidas para você entender cada jogo com mais clareza — sem promessas." />
       <div className="container-page py-12">
         <div className="grid gap-5 md:grid-cols-3">
           {[

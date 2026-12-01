@@ -9,3 +9,20 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Cabeçalhos de segurança dos arquivos estáticos (as páginas e funções recebem
+# os mesmos cabeçalhos pelo src/start.ts). O Netlify já força HTTPS.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Arquivos com hash no nome podem ficar em cache por 1 ano.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

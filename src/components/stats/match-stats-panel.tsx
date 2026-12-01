@@ -121,7 +121,7 @@ function LockedStats({ fixture, form, needsLogin, redirect }: { fixture: Fixture
               {needsLogin && (
                 <Button asChild variant="ghost">
                   <Link to="/auth" search={{ redirect }}>
-                    Já sou assinante — entrar
+                    Já sou assinante? Entrar
                   </Link>
                 </Button>
               )}
@@ -440,7 +440,7 @@ function GamesList({ title, logo, rows }: { title: string; logo: string | null; 
   return (
     <div className="rounded-xl border bg-card p-5 shadow-soft">
       <h3 className="mb-3 flex items-center gap-2 font-display text-base font-bold text-brand-dark">
-        <TeamCrest name={title} logo={logo} size={22} /> Últimos jogos — {title}
+        <TeamCrest name={title} logo={logo} size={22} /> Últimos jogos: {title}
       </h3>
       {rows.length ? (
         <ul className="divide-y text-sm">

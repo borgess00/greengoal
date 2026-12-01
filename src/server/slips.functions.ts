@@ -12,6 +12,7 @@ import { isSlipMarket, marketLabel, settleSelection, slipOdd, SLIP_MARKET_CODES,
 import { requireAuth } from './auth-middleware'
 import { supabaseAdmin } from '@/integrations/supabase/supabase.server'
 import { fixturesFor, settleSlips, SLIP_FIXTURE_COLUMNS, type SlipRow } from './slips.server'
+import { rateLimit } from './rate-limit.server'
 
 const PENDING = 'Meus bilhetes ainda não foi ativado no banco (falta rodar a atualização do Supabase).'
 
@@ -90,6 +91,7 @@ export const createSlip = createServerFn({ method: 'POST' })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
+    await rateLimit('bilhete', context.user.id, 40, 3600)
     const ids = data.selections.map((s) => s.fixtureId)
     if (new Set(ids).size !== ids.length) throw new Error('Use no máximo uma seleção por partida.')
     const db = supabaseAdmin()

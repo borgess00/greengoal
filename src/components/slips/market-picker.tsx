@@ -85,7 +85,7 @@ export function MarketPicker({ fixture, compact = false }: { fixture: PickerFixt
       ))}
       <p className="text-[11px] text-muted-foreground">
         {odds.data?.bookmaker ? `Odds de referência: ${odds.data.bookmaker}. ` : 'Sem odds da fonte para este jogo: você pode digitar a sua no bilhete. '}
-        Uma seleção por partida — escolher outro mercado troca a seleção.
+        Uma seleção por partida. Escolher outro mercado troca a seleção.
       </p>
     </div>
   )

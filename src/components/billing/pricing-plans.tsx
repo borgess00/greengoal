@@ -20,6 +20,7 @@ export function PricingPlans({
   actionLabel,
   freeAction,
   disabled,
+  headingLevel = 3,
 }: {
   plans: PlanRow[]
   tone?: 'light' | 'dark'
@@ -28,7 +29,10 @@ export function PricingPlans({
   actionLabel?: (plan: PlanRow) => string
   freeAction: React.ReactNode
   disabled?: boolean
+  /** Nível do título dos cartões (2 quando a página não tem um H2 antes). */
+  headingLevel?: 2 | 3
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const dark = tone === 'dark'
   const sorted = [...plans].sort((a, b) => a.sort_order - b.sort_order)
   const [period, setPeriod] = React.useState(sorted.some((p) => p.id === initial) ? initial : sorted[0]?.id)
@@ -68,7 +72,7 @@ export function PricingPlans({
 
       <div className="mt-8 grid w-full max-w-4xl gap-5 md:grid-cols-2">
         <div className={cn('flex flex-col rounded-2xl border p-6 sm:p-7', dark ? 'border-white/10 bg-white/[0.03] text-white' : 'bg-card shadow-soft')}>
-          <h3 className="font-display text-xl font-bold">Grátis</h3>
+          <Heading className="font-display text-xl font-bold">Grátis</Heading>
           <p className={cn('text-sm', dark ? 'text-white/60' : 'text-muted-foreground')}>Comece pelo básico</p>
           <div className={cn('my-5 border-t', dark ? 'border-white/10' : '')} />
           <p className="font-display text-4xl font-bold">R$ 0</p>
@@ -93,7 +97,7 @@ export function PricingPlans({
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-xl font-bold">GreenGoal Pro</h3>
+              <Heading className="font-display text-xl font-bold">GreenGoal Pro</Heading>
               <p className={cn('text-sm', dark ? 'text-white/60' : 'text-muted-foreground')}>Tudo liberado</p>
             </div>
             <span className={cn('flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold', dark ? 'bg-brand-light text-ink' : 'bg-primary text-white')}>
